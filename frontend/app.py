@@ -1015,11 +1015,15 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
             "method":"stop",
             "model":"container_vllm_xoo"
         }, timeout=60)
-
-
         print(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
         logging.info(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
-
+        
+        container_video_restart_response = requests.post(BACKEND_URL, json={
+            "method":"restart",
+            "model":"container_video"
+        }, timeout=60)
+        print(f'[llm_prompt] >> container_video_restart_response: {container_video_restart_response}')
+        logging.info(f'[llm_prompt] >> container_video_restart_response: {container_video_restart_response}')
 
         print(f'[image_generate] IMAGE_URL ... {IMAGE_URL}')
         logging.info(f'[image_generate] IMAGE_URL ... {IMAGE_URL}')
@@ -1101,7 +1105,13 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
                 "method":"stop",
                 "model":"container_vllm_xoo"
             }, timeout=60)
-
+            container_video_restart_response = requests.post(BACKEND_URL, json={
+                "method":"restart",
+                "model":"container_video"
+            }, timeout=60)
+            print(f'[llm_prompt] >> container_video_restart_response: {container_video_restart_response}')
+            logging.info(f'[llm_prompt] >> container_video_restart_response: {container_video_restart_response}')
+            
 
             print(f'[video_input_generate] vllm_stop_response: {vllm_stop_response} ...')
             logging.info(f'[video_input_generate] vllm_stop_response: {vllm_stop_response} ...')
